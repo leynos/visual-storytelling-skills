@@ -20,8 +20,8 @@ updates:
     schedule:
       interval: "daily"
 
-  # Enable version updates for Python (pip / requirements*.txt)
-  - package-ecosystem: "pip"
+  # Enable version updates for Python (uv, which also updates uv.lock)
+  - package-ecosystem: "uv"
     directory: "/tools/media-project"
     groups:
       minor-and-patch:
