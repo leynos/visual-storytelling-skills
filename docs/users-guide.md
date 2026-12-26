@@ -256,71 +256,71 @@ items for the agent, not informational notes.
 
 ```mermaid
 flowchart TD
-  A[Phase 6: Scene Inventory
+  A["Phase 6: Scene Inventory
   classify prop reference priority
-  required-before-Phase-12 vs incidental] --> B[Phase 11 start
-  Reference image generation]
+  required-before-Phase-12 vs incidental"] --> B["Phase 11 start
+  Reference image generation"]
 
-  B --> C[Generate style anchors
-  11.1 Style Anchor]
-  C --> D[Generate all character primary and additional refs
-  11.2 Character References]
+  B --> C["Generate style anchors
+  11.1 Style Anchor"]
+  C --> D["Generate all character primary and additional refs
+  11.2 Character References"]
 
-  D --> E[Generate required-before-Phase-12 prop refs
+  D --> E["Generate required-before-Phase-12 prop refs
   11.3 Prop References
-  primary + variants]
-  E --> F{All required-before-Phase-12
-  prop primary refs locked?}
+  primary + variants"]
+  E --> F{"All required-before-Phase-12
+  prop primary refs locked?"}
   F -- no --> E
-  F -- yes --> G[Generate recurring visual element refs
-  11.4 Recurring Visual Element References]
-  G --> H{All recurring element refs
-  visible in location refs locked?}
+  F -- yes --> G["Generate recurring visual element refs
+  11.4 Recurring Visual Element References"]
+  G --> H{"All recurring element refs
+  visible in location refs locked?"}
   H -- no --> G
-  H -- yes --> I[Generate location refs
-  11.5 Location Scouting References]
-  I --> J[Generate incidental prop refs
-  primary + variants]
+  H -- yes --> I["Generate location refs
+  11.5 Location Scouting References"]
+  I --> J["Generate incidental prop refs
+  primary + variants"]
 
   J --> K[Generate reference image manifest]
-  K --> L[Generate video role manifest
+  K --> L["Generate video role manifest
   11.6 Video Role Manifest
-  assign start_image,end_image,image,video,audio roles]
+  assign start_image,end_image,image,video,audio roles"]
 
-  L --> M[Phase 12: Shot-frame generation
-  Pre-generation check per shot]
+  L --> M["Phase 12: Shot-frame generation
+  Pre-generation check per shot"]
 
-  M --> N{For this shot:
+  M --> N{"For this shot:
   refs for all named characters,
   required props,
   recurring visual elements,
-  correct location variant exist?}
+  correct location variant exist?"}
   N -- no --> B
-  N -- yes --> O[Generate start, key, end frames
+  N -- yes --> O["Generate start, key, end frames
   using prompt keyword library
-  and locked refs]
+  and locked refs"]
 
   O --> P[Phase 13: Consistency verification]
 
-  P --> Q[Check prop consistency
-  vs primary prop ref]
-  P --> R[Check cross-shot prop identity
-  view all frames with each named prop]
-  P --> S[Check recurring visual element consistency
-  view all frames where each element appears]
+  P --> Q["Check prop consistency
+  vs primary prop ref"]
+  P --> R["Check cross-shot prop identity
+  view all frames with each named prop"]
+  P --> S["Check recurring visual element consistency
+  view all frames where each element appears"]
 
   Q --> T{Prop mismatch vs primary ref?}
-  T -- yes --> U[Regenerate offending frames
-  using locked prop or element refs]
+  T -- yes --> U["Regenerate offending frames
+  using locked prop or element refs"]
   T -- no --> V[Prop consistent]
 
-  R --> W{Prop looks like different object
-  across shots?}
+  R --> W{"Prop looks like different object
+  across shots?"}
   W -- yes --> U
   W -- no --> X[Cross-shot prop identity confirmed]
 
-  S --> Y{Recurring element drifts
-  across shots?}
+  S --> Y{"Recurring element drifts
+  across shots?"}
   Y -- yes --> U
   Y -- no --> Z[Recurring elements confirmed]
 ```
