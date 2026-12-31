@@ -1,4 +1,4 @@
-.PHONY: help lint interrogate
+.PHONY: help lint interrogate yamllint actionlint
 
 # Every uv call goes through the vendored helper, which cleans the environment,
 # uses the global uv cache, runs offline first and goes online at most once. See
@@ -22,6 +22,17 @@ INTERROGATE_TARGETS ?= scripts skills tools
 INTERROGATE = $(UV_GATE) tool --python '>=3.14' --from 'interrogate==$(INTERROGATE_VERSION)' -- interrogate --fail-under 100 \
 	--exclude '*/.venv' --exclude '*/.uv-cache' --exclude '*/.uv-tools'
 
+YAMLLINT ?= yamllint
+ACTIONLINT ?= actionlint
+
+# yamllint reads `.yamllint.yml`, which extends `.yamllint-estate.yml`, and
+# resolves that path against the working directory, so it runs from the root.
+yamllint: ## Lint every tracked YAML file strictly
+	git ls-files -z '*.yml' '*.yaml' | xargs -0 -r $(YAMLLINT) --strict --
+
+actionlint: ## Lint the GitHub Actions workflows, including their shell scripts
+	$(ACTIONLINT)
+
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?##' $(MAKEFILE_LIST) | \
 	awk 'BEGIN {FS=":"; printf "Available targets:\n"} {printf "  %-20s %s\n", $$1, $$2}'
@@ -33,5 +44,5 @@ interrogate: ## Enforce complete Python docstring coverage
 
 # The media-project tool keeps its own Makefile for its remaining lints; this
 # target covers the whole repository's Python docstrings.
-lint: ## Run the docstring-coverage gate
+lint: yamllint actionlint ## Run the docstring-coverage gate
 	$(MAKE) interrogate
