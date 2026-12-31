@@ -62,7 +62,8 @@ jobs:
       - name: Install CodeScene Coverage CLI
         if: env.CS_ACCESS_TOKEN != ''
         run: |
-          curl -fsSL -o install-cs-coverage-tool.sh https://downloads.codescene.io/enterprise/cli/install-cs-coverage-tool.sh
+          curl -fsSL -o install-cs-coverage-tool.sh \
+            https://downloads.codescene.io/enterprise/cli/install-cs-coverage-tool.sh
           if [ -n "${CODESCENE_CLI_SHA256:-}" ]; then
             echo "${CODESCENE_CLI_SHA256}  install-cs-coverage-tool.sh" | sha256sum -c -
           fi
