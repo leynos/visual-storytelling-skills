@@ -184,3 +184,8 @@ ______________________________________________________________________
 
 Contributions welcome. See [AGENTS.md](AGENTS.md) for conventions and
 workflow guidelines.
+
+`make lint` runs `yamllint --strict` over every tracked YAML file, `actionlint`
+over the workflows and the docstring-coverage check. It needs `uv`, yamllint
+1.38.0, actionlint 1.7.12 and shellcheck 0.11.0; CI installs the last three
+through the shared `install-yaml-lint` action.
