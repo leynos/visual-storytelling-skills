@@ -1,4 +1,4 @@
-.PHONY: help lint interrogate yamllint actionlint
+.PHONY: help lint interrogate yamllint actionlint test
 
 # Every uv call goes through the vendored helper, which cleans the environment,
 # uses the global uv cache, runs offline first and goes online at most once. See
@@ -35,6 +35,9 @@ interrogate: ## Enforce complete Python docstring coverage
 # target covers the whole repository's Python docstrings.
 lint: yamllint actionlint ## Run the docstring-coverage gate
 	$(MAKE) interrogate
+
+test: ## Run the media-project tests
+	$(MAKE) -C tools/media-project test
 
 YAMLLINT ?= yamllint
 ACTIONLINT ?= actionlint
