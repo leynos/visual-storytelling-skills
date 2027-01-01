@@ -190,5 +190,5 @@ over the workflows and the docstring-coverage check. It needs `uv`, yamllint
 1.38.0, actionlint 1.7.12 and shellcheck 0.11.0; CI installs the last three
 through the shared `install-yaml-lint` action.
 
-`make test` runs the tests of `tools/media-project` under xdist. CI runs it on
-every pull request and push to `main`.
+`make test` runs the tests of `tools/media-project`; see the
+[developer's guide](docs/developers-guide.md).
