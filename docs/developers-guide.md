@@ -7,13 +7,13 @@ them. The [README](../README.md) describes the skills, and
 ## 1. Tests
 
 The Python tests belong to `tools/media-project`. `make test` at the repository
-root runs that tool's own `make test`, which runs pytest under xdist, one worker
-per core.
+root runs that tool's own `make test`, which runs pytest under xdist, one
+worker per core.
 
-Continuous integration runs `make test` on a GitHub-hosted runner for every pull
-request and push to `main` (`.github/workflows/test.yml`). The workflow files
-under `tools/media-project/.github/` do not run: GitHub reads workflows from the
-repository root only.
+Continuous integration runs `make test` on a GitHub-hosted runner for every
+pull request and push to `main` (`.github/workflows/test.yml`). The workflow
+files under `tools/media-project/.github/` do not run: GitHub reads workflows
+from the repository root only.
 
 ## 2. Lint
 
